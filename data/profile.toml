@@ -1,13 +1,15 @@
 # Facts for the public portfolio. Unknowns stay as visible TODOs.
-# Do not add an email address, a LinkedIn URL, or a resume file until Mace supplies them.
+# Do not add a resume PDF or extra internship bullets until Mace supplies them.
 
 name = "Chih-Heng (Mace) Lee"
 role = "Senior Computer Science undergraduate"
 institution = "National Yang Ming Chiao Tung University"
 institution_short = "NYCU"
 institution_place = "Taiwan"
+email = "eric931015@gmail.com"
 github = "https://github.com/mace6728/"
 github_login = "mace6728"
+linkedin = "https://www.linkedin.com/in/mace6728"
 
 interests = [
   "Computer networks",
@@ -23,7 +25,7 @@ school = "National Yang Ming Chiao Tung University (NYCU)"
 place = "Taiwan"
 gpa = "4.03/4.3"
 standing = "Top 10% academic and research performance"
-graduation_todo = "Graduation year is not on file."
+expected = "June 2027"
 
 [experience]
 title = "Software Intern"
@@ -37,10 +39,13 @@ bullets = [
 more_todo = "Add the remaining responsibilities from this internship."
 
 [research]
-role = "Undergraduate researcher"
+role = "Undergraduate Researcher"
 organization = "National Yang Ming Chiao Tung University (NYCU)"
+lab = "Internet and Mobile Service Laboratory (IMS Lab, Lab 117)"
+lab_url = "https://www.lab117.org/"
+advisor = "Prof. Meng-Hsun Tsai"
+advisor_url = "https://www.cs.nycu.edu.tw/~tsaimh/"
 since = "September 2025"
-advisor_todo = "Advisor name and lab are not on file."
 focus = "NVIDIA BlueField-3 DPU and DOCA, for high-speed traffic tagging and analysis."
 code_name = "DOCA_scitags"
 code_url = "https://github.com/mace6728/DOCA_scitags"
@@ -63,15 +68,19 @@ value = "github.com/mace6728"
 
 [[contact]]
 label = "Email"
-todo = "Add a public email address. No address is listed until Mace provides one."
+href = "mailto:eric931015@gmail.com"
+value = "eric931015@gmail.com"
 
 [[contact]]
 label = "LinkedIn"
-todo = "Add a LinkedIn profile URL."
+href = "https://www.linkedin.com/in/mace6728"
+value = "linkedin.com/in/mace6728"
 
 [[contact]]
 label = "Resume / CV"
-todo = "Add a link to a resume or CV file."
+href = "/resume.pdf"
+value = "/resume.pdf"
+todo = "The public PDF is not in the repository yet. Keep this link; add the file later."
 
 [[projects]]
 name = "DOCA Scitags"
@@ -121,6 +130,10 @@ kind = "Coursework · Android"
 tags = ["Kotlin", "Jetpack Compose"]
 summary = "Course final project: a pixel-art sorting game in Kotlin and Jetpack Compose. Items on a conveyor go to a campus location (library, cafeteria, club, or dorm). The README describes 12 campaign levels, an endless mode, local high scores, and a split between pure-Kotlin game rules and the Compose UI. Item icons are original 16×16 art; panels use the CC0 Kenney Pixel UI Pack."
 
-[missing_project]
+[[projects]]
 name = "Splix.io"
-todo = "Splix.io was named as a project to include, but no public repository under github.com/mace6728 matches that name. Add the repository link and a description taken only from its README."
+url = "https://github.com/mace6728/Splix.io"
+repo = "mace6728/Splix.io"
+kind = "Forked project"
+tags = ["C++"]
+summary = "Fork of currychang13/Splix.io. The repository description calls it a refined version of Splix.io. The README says to place the project directory under unpv13e, compile the client and server with make, start the server, then run the client (splix.client). Multiple players are supported."

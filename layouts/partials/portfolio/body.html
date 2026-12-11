@@ -19,7 +19,9 @@
           {{ end }}
         </ul>
         <p class="hero-actions">
+          <a class="text-button" href="mailto:{{ $profile.email }}">Email</a>
           <a class="text-button" href="{{ $profile.github }}">GitHub</a>
+          <a class="text-button" href="{{ $profile.linkedin }}">LinkedIn</a>
           <a class="text-button" href="{{ $home }}#contact">Contact</a>
         </p>
       </div>
@@ -48,8 +50,9 @@
         <ul class="facts">
           <li>GPA {{ $profile.education.gpa }}</li>
           <li>{{ $profile.education.standing }}</li>
+          {{ with $profile.education.expected }}<li>Expected graduation {{ . }}</li>{{ end }}
         </ul>
-        <p class="todo"><strong>TODO</strong> {{ $profile.education.graduation_todo }}</p>
+        {{ with $profile.education.graduation_todo }}<p class="todo"><strong>TODO</strong> {{ . }}</p>{{ end }}
       </article>
     </section>
 
@@ -77,11 +80,12 @@
       <article class="card">
         <header class="card-head">
           <h3>{{ $profile.research.role }}</h3>
-          <p class="meta">{{ $profile.research.organization }}</p>
+          <p class="meta"><a href="{{ $profile.research.lab_url }}">{{ $profile.research.lab }}</a>, {{ $profile.institution_short }}</p>
+          <p class="meta">Advised by <a href="{{ $profile.research.advisor_url }}">{{ $profile.research.advisor }}</a></p>
           <p class="meta">Since {{ $profile.research.since }}</p>
         </header>
         <p>{{ $profile.research.focus }}</p>
-        <p class="todo"><strong>TODO</strong> {{ $profile.research.advisor_todo }}</p>
+        {{ with $profile.research.advisor_todo }}<p class="todo"><strong>TODO</strong> {{ . }}</p>{{ end }}
         <p>Public code for the Scitags marking service: <a href="{{ $profile.research.code_url }}">{{ $profile.research.code_name }}</a>.</p>
 
         <div class="paper">
@@ -122,7 +126,7 @@
           </article>
         {{ end }}
       </div>
-      <p class="todo"><strong>TODO</strong> {{ $profile.missing_project.name }}: {{ $profile.missing_project.todo }}</p>
+      {{ with $profile.missing_project }}<p class="todo"><strong>TODO</strong> {{ .name }}: {{ .todo }}</p>{{ end }}
     </section>
   {{ end }}
 
@@ -132,12 +136,12 @@
       <ul class="contact-list">
         {{ range $profile.contact }}
           <li>
-            <span class="contact-label">{{ .label }}</span>
-            {{ if .href }}
-              <a href="{{ .href }}">{{ .value }}</a>
-            {{ else }}
-              <span class="todo"><strong>TODO</strong> {{ .todo }}</span>
-            {{ end }}
+            {{ $item := . }}
+            <span class="contact-label">{{ $item.label }}</span>
+            <span class="contact-value">
+              {{ with $item.href }}<a href="{{ . }}">{{ $item.value }}</a>{{ end }}
+              {{ with $item.todo }}<span class="todo"><strong>TODO</strong> {{ . }}</span>{{ end }}
+            </span>
           </li>
         {{ end }}
       </ul>

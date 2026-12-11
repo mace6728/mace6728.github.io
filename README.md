@@ -4,4 +4,4 @@ Source for the personal site of Chih-Heng (Mace) Lee, a Computer Science undergr
 
 Profile facts live in `data/profile.toml`. Layout for the home page and the About, Research, and Projects pages is in `layouts/partials/portfolio/`.
 
-Unknowns are marked **TODO** on the site. Do not fill those with guessed email addresses, a LinkedIn URL, a graduation year, an advisor name, or extra internship bullets.
+Unknowns are marked **TODO** on the site. Do not add a resume PDF or extra internship bullets until Mace supplies them. The resume link stays at `/resume.pdf`.
