@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Site.Params.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion");
+    }
+  </script>
+  {{ $css := resources.Get "css/dashboard.css" }}
+  {{ if hugo.IsServer }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ else }}
+    {{ $css = $css | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ end }}
+</head>
+<body>
+  {{ $profile := hugo.Data.profile }}
+  <a class="skip" href="#top">Skip to content</a>
+  <header class="top">
+    <div class="logo" aria-hidden="true">ML</div>
+    <div class="crumb">nycu / <b>mace-lee</b> / portfolio</div>
+    <span class="env"><span class="dot" aria-hidden="true"></span>online</span>
+    <div class="sp"></div>
+    <nav aria-label="Primary">
+      {{ range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if eq .Name "Overview" }} class="on" aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+    <span class="mono" style="color:var(--dim)" id="clock">Taipei</span>
+  </header>
+  <div class="tick" aria-label="Current status">
+    <div class="tick-track">
+      {{ range $copy := slice 0 1 }}
+        <span class="tick-seq"{{ if eq $copy 1 }} aria-hidden="true"{{ end }}>
+          {{ range $profile.ticker }}
+            <span>● {{ .label }}: <b>{{ .value }}</b></span>
+          {{ end }}
+        </span>
+      {{ end }}
+    </div>
+  </div>
+  <main id="top">
+    {{ block "content" . }}{{ end }}
+  </main>
+  <footer>© {{ $profile.name }} · <a href="mailto:{{ $profile.email }}">{{ $profile.email }}</a></footer>
+  {{ $js := resources.Get "js/dashboard.js" }}
+  {{ if hugo.IsServer }}
+    <script src="{{ $js.RelPermalink }}"></script>
+  {{ else }}
+    {{ $js = $js | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+  {{ end }}
+</body>
+</html>

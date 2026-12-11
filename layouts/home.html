@@ -1,3 +1,4 @@
+{{ define "title" }}{{ .Site.Title }}{{ end }}
 {{ define "content" }}
-  {{ partial "portfolio/body.html" (dict "page" . "show" "all") }}
+  {{ partial "dashboard/main.html" . }}
 {{ end }}

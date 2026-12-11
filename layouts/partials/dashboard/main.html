@@ -1,0 +1,122 @@
+{{ $profile := hugo.Data.profile }}
+{{ $projects := $profile.projects }}
+{{ $count := len $projects }}
+{{ $gpa := $profile.education.gpa_value }}
+{{ $scale := $profile.education.gpa_scale }}
+{{ $off := printf "%.2f" (mul 213.6 (sub 1.0 (div $gpa $scale))) }}
+
+<div class="t hero s12">
+  <div>
+    <span class="tag"><span class="dot" aria-hidden="true"></span> Senior CS · {{ $profile.institution_short }} · {{ $profile.institution_place }}</span>
+    <h1>{{ $profile.given }} <span>{{ $profile.nick }}</span> {{ $profile.family }}</h1>
+    <p>{{ $profile.tagline }}</p>
+    <div class="btns">
+      <a class="b p" href="{{ $profile.resume }}">Resume</a>
+      <a class="b" href="{{ $profile.github }}">GitHub</a>
+      <a class="b" href="{{ $profile.linkedin }}">LinkedIn</a>
+      <a class="b" href="mailto:{{ $profile.email }}">Email</a>
+    </div>
+  </div>
+  <div class="chart">
+    <svg id="bigchart" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+</div>
+
+<div class="t s3 half">
+  <h2>GPA <span>{{ $profile.institution_short }}</span></h2>
+  <div class="ringw">
+    <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="GPA {{ $profile.education.gpa }}">
+      <circle cx="42" cy="42" r="34" fill="none" stroke="#232836" stroke-width="8"/>
+      <circle id="rg" cx="42" cy="42" r="34" transform="rotate(-90 42 42)" style="--ring-off: {{ $off }}"/>
+    </svg>
+    <div>
+      <div class="m"><span data-c="{{ $gpa }}" data-d="2">{{ printf "%.2f" $gpa }}</span><small> /{{ $scale }}</small></div>
+      <div class="sub">{{ $profile.education.standing_short }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="t s3 half">
+  <h2>LeetCode <span>solved</span></h2>
+  <div class="m"><span data-c="{{ $profile.leetcode.solved }}">{{ $profile.leetcode.solved }}</span><small>+</small></div>
+  <div class="sub">{{ $profile.leetcode.label }}</div>
+  <svg class="spark" aria-hidden="true"></svg>
+</div>
+
+<div class="t s3 half">
+  <h2>Papers <span>{{ $profile.research.paper.venue_short }}</span></h2>
+  <div class="m"><span data-c="1">1</span><small> {{ $profile.research.paper.status_short }}</small></div>
+  <div class="sub">{{ $profile.research.extended.target_short }} extension {{ $profile.research.extended.status_short }}</div>
+  <svg class="spark" aria-hidden="true"></svg>
+</div>
+
+<div class="t s3 half">
+  <h2>Projects <span>public</span></h2>
+  <div class="m"><span data-c="{{ $count }}">{{ $count }}</span></div>
+  <div class="sub">DPU · web · mobile · ML</div>
+  <svg class="spark" aria-hidden="true"></svg>
+</div>
+
+<div class="t s7">
+  <h2>Research <span class="tag running-tag"><span class="dot" aria-hidden="true"></span>running</span></h2>
+  <h3 class="paper">{{ $profile.research.paper.title }}</h3>
+  <p class="paper-meta">{{ $profile.research.role }} · <a href="{{ $profile.research.lab_url }}">{{ $profile.research.lab_short }}</a> · <a href="{{ $profile.research.advisor_url }}">{{ $profile.research.advisor }}</a> · since {{ $profile.research.since_short }}</p>
+  <div class="chips">
+    {{ range $profile.research.chips }}<span>{{ . }}</span>{{ end }}
+  </div>
+</div>
+
+<div class="t s5">
+  <h2>Status <span>live</span></h2>
+  <div class="svc">
+    {{ range $profile.status }}
+      <div>
+        <span class="dot{{ with .dot }} {{ . }}{{ end }}" aria-hidden="true"></span>
+        <span><span class="n">{{ .name }}</span><br><span class="d">{{ .detail }}</span></span>
+        <span class="st {{ .tone }}">{{ .state }}</span>
+      </div>
+    {{ end }}
+  </div>
+</div>
+
+<div class="t s8" id="proj">
+  <h2>Projects <span>{{ $count }} entries</span></h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="vh">Public projects</caption>
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Description</th><th scope="col">Stack</th></tr>
+      </thead>
+      <tbody>
+        {{ range $projects }}
+          <tr>
+            <td><a href="{{ .url }}">{{ .slug }}</a></td>
+            <td class="d">{{ .line }}</td>
+            <td>
+              <div class="chips">{{ range .stack }}<span>{{ . }}</span>{{ end }}</div>
+            </td>
+          </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="t s4" id="log">
+  <h2>Timeline <span>events</span></h2>
+  <div class="log">
+    {{ range $profile.timeline }}
+      <div>
+        <time>{{ .when }}</time>
+        <span>
+          {{ if .graduation }}
+            <i aria-hidden="true">▸</i> {{ .text }}
+          {{ else }}
+            {{ .before }} <b>{{ .emph }}</b>{{ with .after }} {{ . }}{{ end }}
+            {{ with .detail }}<br>{{ . }}{{ end }}
+          {{ end }}
+        </span>
+      </div>
+    {{ end }}
+  </div>
+</div>

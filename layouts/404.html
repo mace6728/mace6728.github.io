@@ -1,0 +1,8 @@
+{{ define "title" }}Page not found · {{ .Site.Title }}{{ end }}
+{{ define "content" }}
+  <div class="t s12 miss">
+    <h1>Page not found</h1>
+    <p>That address is not on this site.</p>
+    <a class="b p" href="{{ "/" | relURL }}">Overview</a>
+  </div>
+{{ end }}

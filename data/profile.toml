@@ -1,7 +1,11 @@
-# Facts for the public portfolio.
+# Facts for the public portfolio. The dashboard renders the short fields.
 
 name = "Chih-Heng (Mace) Lee"
+given = "Chih-Heng"
+nick = "(Mace)"
+family = "Lee"
 role = "Senior Computer Science undergraduate"
+tagline = "Networks, systems, and DPU-accelerated traffic analysis. Undergraduate researcher and software intern."
 institution = "National Yang Ming Chiao Tung University"
 institution_short = "NYCU"
 institution_place = "Taiwan"
@@ -9,6 +13,7 @@ email = "eric931015@gmail.com"
 github = "https://github.com/mace6728/"
 github_login = "mace6728"
 linkedin = "https://www.linkedin.com/in/mace6728"
+resume = "/resume.pdf"
 
 interests = [
   "Computer networks",
@@ -23,115 +28,213 @@ degree = "B.S. Computer Science"
 school = "National Yang Ming Chiao Tung University (NYCU)"
 place = "Taiwan"
 gpa = "4.03/4.3"
+gpa_value = 4.03
+gpa_scale = 4.3
 standing = "Top 10% academic and research performance"
+standing_short = "Top 10%"
+started = "2023-09"
 expected = "June 2027"
+expected_short = "2027-06"
+
+[leetcode]
+solved = 150
+label = "Problems solved"
 
 [experience]
 title = "Software Intern"
 organization = "Accton Technology"
 location = "Hsinchu, Taiwan"
 start = "November 2026"
+start_short = "2026-11"
 end = "June 2027"
 current = true
 bullets = [
   "Migrated the team's project tracking from Microsoft Teams Planner and meeting notes to Redmine.",
 ]
+line = "Teams Planner → Redmine"
 
 [research]
 role = "Undergraduate Researcher"
 organization = "National Yang Ming Chiao Tung University (NYCU)"
 lab = "Internet and Mobile Service Laboratory (IMS Lab, Lab 117)"
+lab_short = "IMS Lab (Lab 117)"
 lab_url = "https://www.lab117.org/"
 advisor = "Prof. Meng-Hsun Tsai"
 advisor_url = "https://www.cs.nycu.edu.tw/~tsaimh/"
 since = "September 2025"
+since_short = "Sep 2025"
+since_month = "2025-09"
 focus = "NVIDIA BlueField-3 DPU and DOCA, for high-speed traffic tagging and analysis."
 code_name = "DOCA_scitags"
 code_url = "https://github.com/mace6728/DOCA_scitags"
+chips = [
+  "networks",
+  "systems",
+  "HPC",
+  "programmable packet processing",
+  "traffic analysis",
+  "BlueField-3 DPU / DOCA",
+]
 
 [research.paper]
 title = "DPU Hardware Acceleration-Based Scitags High-Speed Traffic Tagging and Visual Analysis System"
 venue = "TANET 2026"
+venue_short = "TANET'26"
 status = "Submitted"
+status_short = "submitted"
+detail = "Scitags tagging & visual analysis"
 note = "Submitted only. This paper has not been accepted."
 
 [research.extended]
 target = "SC 2026"
+target_short = "SC26"
 status = "In preparation"
+status_short = "in preparation"
+detail = "Extended version"
 note = "An extended version is in preparation. It has not been accepted."
 
-[[contact]]
-label = "GitHub"
-href = "https://github.com/mace6728/"
-value = "github.com/mace6728"
+[[ticker]]
+label = "internship"
+value = "running"
 
-[[contact]]
-label = "Email"
-href = "mailto:eric931015@gmail.com"
-value = "eric931015@gmail.com"
+[[ticker]]
+label = "research"
+value = "running"
 
-[[contact]]
-label = "LinkedIn"
-href = "https://www.linkedin.com/in/mace6728"
-value = "linkedin.com/in/mace6728"
+[[ticker]]
+label = "TANET'26"
+value = "submitted"
 
-[[contact]]
-label = "Resume / CV"
-href = "/resume.pdf"
-value = "resume.pdf"
+[[ticker]]
+label = "SC26"
+value = "in preparation"
+
+[[ticker]]
+label = "degree"
+value = "in progress"
+
+[[status]]
+name = "Internship"
+detail = "Software Intern, Accton Technology, Hsinchu, Taiwan"
+state = "running"
+dot = ""
+tone = "g"
+
+[[status]]
+name = "TANET'26"
+detail = "Scitags tagging & visual analysis"
+state = "submitted"
+dot = "v"
+tone = "v"
+
+[[status]]
+name = "SC26"
+detail = "Extended version"
+state = "in preparation"
+dot = "a"
+tone = "a"
+
+[[timeline]]
+when = "2023-09"
+before = "Started"
+emph = "B.S. CS"
+after = "at NYCU"
+
+[[timeline]]
+when = "2025-09"
+before = "Joined"
+emph = "IMS Lab"
+
+[[timeline]]
+when = "2026-11"
+before = "Started"
+emph = "Accton"
+after = "internship"
+detail = "Teams Planner → Redmine"
+
+[[timeline]]
+when = "TANET'26"
+before = "Paper"
+emph = "submitted"
+
+[[timeline]]
+when = "2027-06"
+graduation = true
+text = "Expected graduation"
 
 [[projects]]
 name = "DOCA Scitags"
+slug = "doca-scitags"
 url = "https://github.com/mace6728/DOCA_scitags"
 repo = "mace6728/DOCA_scitags"
 kind = "Research software"
+line = "DPU-offloaded IPv6 flow-label marking"
+stack = ["C", "DOCA", "DPDK"]
 tags = ["C", "NVIDIA DOCA 3.2.0", "DPDK", "BlueField-3"]
 summary = "DPU-offloaded IPv6 flow-label marking service based on the Scitags standard. It runs on an NVIDIA BlueField-3 with DOCA and DPDK, and writes the 20-bit IPv6 flow label on the DPU. Optional monitoring uses Prometheus, VictoriaMetrics, and Grafana. The README documents unit tests for the label codec and flow lifecycle, plus capture-based checks of marked packets."
 
 [[projects]]
 name = "NYCU Badminton"
+slug = "nycu-badminton"
 url = "https://github.com/mace6728/cPanel_NYCU_badminton"
 repo = "mace6728/cPanel_NYCU_badminton"
 kind = "Team website"
+line = "Court-booking site for the NYCU badminton team"
+stack = ["PHP"]
 tags = ["PHP", "cPanel"]
 summary = "Traditional PHP website for the NYCU badminton team, deployed with cPanel. Pages and assets live in the document root; database config, PHP services, and templates stay outside it. Photo albums are folders of images, with a small command-line tool to build thumbnails and page stubs, plus an admin area and browser API endpoints."
 
 [[projects]]
 name = "Chirper"
+slug = "chirper"
 url = "https://github.com/mace6728/Chirper"
 repo = "mace6728/Chirper"
 kind = "Web application"
+line = "Social app"
+stack = ["Docker", "PostgreSQL", "Cloudflare"]
 tags = ["Laravel", "Docker", "PostgreSQL"]
 summary = "Laravel application. The repository description is “Something Like tweeter.” Docker Compose is set up for local development. The deployment notes describe a production path that publishes Docker images and runs nginx, PostgreSQL, and Cloudflare Turnstile on a VM."
 
 [[projects]]
 name = "Sleep quality prediction"
+slug = "sleep-quality"
 url = "https://github.com/mace6728/sleep-quality-prediction"
 repo = "mace6728/sleep-quality-prediction"
 kind = "Machine learning"
+line = "Sleep quality prediction from Fitbit data"
+stack = ["Python", "LSTM"]
 tags = ["Python", "PyTorch", "LSTM"]
 summary = "Predicts sleep quality from Fitbit signals such as step count and heart rate. The PerSQ model is a three-layer LSTM (50, 30, and 20 units) with dropout, trained by leave-one-out cross-validation across participants. The default window is 3 days. An Apriori step looks for frequent patterns in higher-quality sleep and writes lifestyle notes from the differences."
 
 [[projects]]
 name = "COVID-19 anti-vaccine tweet labels"
+slug = "vaccine-tweets"
 url = "https://github.com/mace6728/COVID-19-anti-vaccine-tweets-classification"
 repo = "mace6728/COVID-19-anti-vaccine-tweets-classification"
 kind = "Coursework · NLP"
+line = "COVID-19 vaccine tweet labels"
+stack = ["Python", "NLP"]
 tags = ["Python", "Multi-label classification"]
 summary = "Course assignment on multi-label classification of COVID-19 anti-vaccine tweets. The README documents preprocessing: 12 labels in a fixed order, multi-hot binarization, Twitter text cleaning, per-class imbalance weights, and exports for train, validation, and test (6,956 / 987 / 1,976 examples)."
 
 [[projects]]
 name = "Campus Supply Line"
+slug = "campus-supply-link"
 url = "https://github.com/mace6728/Android-Game"
 repo = "mace6728/Android-Game"
 kind = "Coursework · Android"
+line = "Android game"
+stack = ["Kotlin", "Jetpack Compose"]
 tags = ["Kotlin", "Jetpack Compose"]
 summary = "Course final project: a pixel-art sorting game in Kotlin and Jetpack Compose. Items on a conveyor go to a campus location (library, cafeteria, club, or dorm). The README describes 12 campaign levels, an endless mode, local high scores, and a split between pure-Kotlin game rules and the Compose UI. Item icons are original 16×16 art; panels use the CC0 Kenney Pixel UI Pack."
 
 [[projects]]
 name = "Splix.io"
+slug = "splix-io"
 url = "https://github.com/mace6728/Splix.io"
 repo = "mace6728/Splix.io"
 kind = "Forked project"
+line = "Multiplayer web game (team fork)"
+stack = ["Web"]
 tags = ["C++"]
 summary = "Fork of currychang13/Splix.io. The repository description calls it a refined version of Splix.io. The README says to place the project directory under unpv13e, compile the client and server with make, start the server, then run the client (splix.client). Multiple players are supported."

@@ -25,7 +25,7 @@ unsafe = true
 [params]
 author = "Chih-Heng (Mace) Lee"
 # license = '<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA-4.0</a>'
-description = "Portfolio of Chih-Heng (Mace) Lee, a senior Computer Science undergraduate at National Yang Ming Chiao Tung University, working on computer networks, systems, and high-speed traffic analysis."
+description = "Chih-Heng (Mace) Lee. Networks, systems, and DPU-accelerated traffic analysis. Undergraduate researcher and software intern at NYCU."
 keywords = "Chih-Heng Lee,Mace Lee,computer science,computer networks,NYCU,portfolio"
 info = ["Senior CS undergraduate at NYCU", "Networks, systems, and high-speed traffic analysis"]
 avatarURL = "images/avatar.jpg"
@@ -41,15 +41,15 @@ rtl = false
 # "auto" (use preference set by browser)
 # "dark" (dark background, light foreground)
 # "light" (light background, dark foreground) (default)
-colorScheme = "auto"
-# Hide the toggle button, along with the associated vertical divider
-hideColorSchemeToggle = false
+colorScheme = "dark"
+# The dashboard is dark. The theme toggle is not part of this layout.
+hideColorSchemeToggle = true
 # Series see also post count
 maxSeeAlsoItems = 5
 # Custom CSS
 customCSS = []
 # Custom SCSS, file path is relative to Hugo's asset folder (default: {your project root}/assets)
-customSCSS = ["scss/custom.scss"]
+customSCSS = []
 
 # Custom JS
 customJS = []
@@ -151,21 +151,21 @@ rel = "me noopener"
 target = "_blank"
 
 [[menu.main]]
-name = "About"
+name = "Overview"
 weight = 1
-url = "/#about"
-
-[[menu.main]]
-name = "Research"
-weight = 2
-url = "/#research"
+url = "#top"
 
 [[menu.main]]
 name = "Projects"
-weight = 3
-url = "/#projects"
+weight = 2
+url = "#proj"
 
 [[menu.main]]
-name = "Contact"
+name = "Timeline"
+weight = 3
+url = "#log"
+
+[[menu.main]]
+name = "Resume"
 weight = 4
-url = "/#contact"
+url = "/resume.pdf"
