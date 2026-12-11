@@ -1,3 +1,7 @@
-# mace-dev.github.io
+# Chih-Heng (Mace) Lee
 
-This repository hosts the source code for the official portfolio and project showcase of **mace-dev**. It serves as a centralized platform to document technical projects, share development insights, and provide a comprehensive overview of ongoing work in software engineering. Built with performance and accessibility in mind, this site leverages GitHub Pages to maintain a version-controlled presence for my professional contributions.
+Source for the personal site of Chih-Heng (Mace) Lee, a Computer Science undergraduate at National Yang Ming Chiao Tung University. The site is a Hugo project using the [Coder](https://github.com/luizdepra/hugo-coder) theme (git submodule). GitHub Pages builds it with `.github/workflows/hugo.yaml`.
+
+Profile facts live in `data/profile.toml`. Layout for the home page and the About, Research, and Projects pages is in `layouts/partials/portfolio/`.
+
+Unknowns are marked **TODO** on the site. Do not fill those with guessed email addresses, a LinkedIn URL, a graduation year, an advisor name, or extra internship bullets.

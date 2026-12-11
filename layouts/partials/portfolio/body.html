@@ -1,0 +1,146 @@
+{{ $page := .page }}
+{{ $show := .show }}
+{{ $profile := hugo.Data.profile }}
+{{ $home := $page.Site.Home.RelPermalink }}
+
+<a class="skip-link" href="#content">Skip to content</a>
+
+<section class="container portfolio" id="content">
+  {{ if eq $show "all" }}
+    <header class="hero" id="about">
+      <img class="hero-photo" src="{{ $page.Site.Params.avatarURL | relURL }}" alt="Portrait of {{ $profile.name }}">
+      <div class="hero-copy">
+        <p class="eyebrow">{{ $profile.institution_short }} · Computer Science · {{ $profile.institution_place }}</p>
+        <h1>{{ $profile.name }}</h1>
+        <p class="lede">{{ $profile.role }} at {{ $profile.institution }} ({{ $profile.institution_short }}), {{ $profile.institution_place }}.</p>
+        <ul class="interest-list">
+          {{ range $profile.interests }}
+            <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+        <p class="hero-actions">
+          <a class="text-button" href="{{ $profile.github }}">GitHub</a>
+          <a class="text-button" href="{{ $home }}#contact">Contact</a>
+        </p>
+      </div>
+    </header>
+  {{ else }}
+    <header class="page-intro">
+      <p class="eyebrow"><a href="{{ $home }}">{{ $profile.name }}</a></p>
+      <h1>{{ $page.Title }}</h1>
+    </header>
+  {{ end }}
+
+  {{ if eq $show "about" }}
+    <section class="block" id="about">
+      <p>I am a senior Computer Science undergraduate at <strong>National Yang Ming Chiao Tung University (NYCU)</strong> in Taiwan. I am interested in computer networks, computer systems, high-performance computing, programmable packet processing, and high-speed traffic analysis.</p>
+    </section>
+  {{ end }}
+
+  {{ if or (eq $show "all") (eq $show "about") }}
+    <section class="block" id="education">
+      <h2>Education</h2>
+      <article class="card">
+        <header class="card-head">
+          <h3>{{ $profile.education.degree }}</h3>
+          <p class="meta">{{ $profile.education.school }} · {{ $profile.education.place }}</p>
+        </header>
+        <ul class="facts">
+          <li>GPA {{ $profile.education.gpa }}</li>
+          <li>{{ $profile.education.standing }}</li>
+        </ul>
+        <p class="todo"><strong>TODO</strong> {{ $profile.education.graduation_todo }}</p>
+      </article>
+    </section>
+
+    <section class="block" id="experience">
+      <h2>Experience</h2>
+      <article class="card">
+        <header class="card-head">
+          <h3>{{ $profile.experience.title }}</h3>
+          <p class="meta">{{ $profile.experience.organization }}</p>
+          <p class="meta">{{ $profile.experience.start }} – {{ $profile.experience.end }}{{ if $profile.experience.current }} · Current{{ end }}</p>
+        </header>
+        <ul class="bullets">
+          {{ range $profile.experience.bullets }}
+            <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+        <p class="todo"><strong>TODO</strong> {{ $profile.experience.more_todo }}</p>
+      </article>
+    </section>
+  {{ end }}
+
+  {{ if or (eq $show "all") (eq $show "research") }}
+    <section class="block" id="research">
+      {{ if eq $show "all" }}<h2>Research</h2>{{ end }}
+      <article class="card">
+        <header class="card-head">
+          <h3>{{ $profile.research.role }}</h3>
+          <p class="meta">{{ $profile.research.organization }}</p>
+          <p class="meta">Since {{ $profile.research.since }}</p>
+        </header>
+        <p>{{ $profile.research.focus }}</p>
+        <p class="todo"><strong>TODO</strong> {{ $profile.research.advisor_todo }}</p>
+        <p>Public code for the Scitags marking service: <a href="{{ $profile.research.code_url }}">{{ $profile.research.code_name }}</a>.</p>
+
+        <div class="paper">
+          <p class="paper-kicker"><span class="chip">{{ $profile.research.paper.status }}</span></p>
+          <h3 class="paper-title">{{ $profile.research.paper.title }}</h3>
+          <p class="meta">{{ $profile.research.paper.venue }}</p>
+          <p>{{ $profile.research.paper.note }}</p>
+        </div>
+
+        <div class="paper">
+          <p class="paper-kicker"><span class="chip chip-muted">{{ $profile.research.extended.status }}</span></p>
+          <h3 class="paper-title">Extended version</h3>
+          <p class="meta">Target venue: {{ $profile.research.extended.target }}</p>
+          <p>{{ $profile.research.extended.note }}</p>
+        </div>
+      </article>
+    </section>
+  {{ end }}
+
+  {{ if or (eq $show "all") (eq $show "projects") }}
+    <section class="block" id="projects">
+      {{ if eq $show "all" }}<h2>Projects</h2>{{ end }}
+      <p class="section-note">Public repositories only. Each summary follows that repository’s README.</p>
+      <div class="project-grid">
+        {{ range $profile.projects }}
+          <article class="card project-card">
+            <header class="card-head">
+              <p class="eyebrow">{{ .kind }}</p>
+              <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+              <p class="meta">{{ .repo }}</p>
+            </header>
+            <ul class="tag-list">
+              {{ range .tags }}
+                <li>{{ . }}</li>
+              {{ end }}
+            </ul>
+            <p>{{ .summary }}</p>
+          </article>
+        {{ end }}
+      </div>
+      <p class="todo"><strong>TODO</strong> {{ $profile.missing_project.name }}: {{ $profile.missing_project.todo }}</p>
+    </section>
+  {{ end }}
+
+  {{ if or (eq $show "all") (eq $show "about") }}
+    <section class="block" id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        {{ range $profile.contact }}
+          <li>
+            <span class="contact-label">{{ .label }}</span>
+            {{ if .href }}
+              <a href="{{ .href }}">{{ .value }}</a>
+            {{ else }}
+              <span class="todo"><strong>TODO</strong> {{ .todo }}</span>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</section>

@@ -1,0 +1,6 @@
+{{ define "title" }}
+  {{ .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  {{ partial "portfolio/body.html" (dict "page" . "show" (.Params.show | default "about")) }}
+{{ end }}
