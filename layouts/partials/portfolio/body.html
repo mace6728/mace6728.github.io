@@ -22,6 +22,7 @@
           <a class="text-button" href="mailto:{{ $profile.email }}">Email</a>
           <a class="text-button" href="{{ $profile.github }}">GitHub</a>
           <a class="text-button" href="{{ $profile.linkedin }}">LinkedIn</a>
+          <a class="text-button" href="/resume.pdf">Resume</a>
           <a class="text-button" href="{{ $home }}#contact">Contact</a>
         </p>
       </div>
@@ -62,6 +63,7 @@
         <header class="card-head">
           <h3>{{ $profile.experience.title }}</h3>
           <p class="meta">{{ $profile.experience.organization }}</p>
+          {{ with $profile.experience.location }}<p class="meta">{{ . }}</p>{{ end }}
           <p class="meta">{{ $profile.experience.start }} – {{ $profile.experience.end }}{{ if $profile.experience.current }} · Current{{ end }}</p>
         </header>
         <ul class="bullets">
@@ -69,7 +71,7 @@
             <li>{{ . }}</li>
           {{ end }}
         </ul>
-        <p class="todo"><strong>TODO</strong> {{ $profile.experience.more_todo }}</p>
+        {{ with $profile.experience.more_todo }}<p class="todo"><strong>TODO</strong> {{ . }}</p>{{ end }}
       </article>
     </section>
   {{ end }}

@@ -1,5 +1,4 @@
-# Facts for the public portfolio. Unknowns stay as visible TODOs.
-# Do not add a resume PDF or extra internship bullets until Mace supplies them.
+# Facts for the public portfolio.
 
 name = "Chih-Heng (Mace) Lee"
 role = "Senior Computer Science undergraduate"
@@ -30,13 +29,13 @@ expected = "June 2027"
 [experience]
 title = "Software Intern"
 organization = "Accton Technology"
+location = "Hsinchu, Taiwan"
 start = "November 2026"
 end = "June 2027"
 current = true
 bullets = [
   "Migrated the team's project tracking from Microsoft Teams Planner and meeting notes to Redmine.",
 ]
-more_todo = "Add the remaining responsibilities from this internship."
 
 [research]
 role = "Undergraduate Researcher"
@@ -79,8 +78,7 @@ value = "linkedin.com/in/mace6728"
 [[contact]]
 label = "Resume / CV"
 href = "/resume.pdf"
-value = "/resume.pdf"
-todo = "The public PDF is not in the repository yet. Keep this link; add the file later."
+value = "resume.pdf"
 
 [[projects]]
 name = "DOCA Scitags"
