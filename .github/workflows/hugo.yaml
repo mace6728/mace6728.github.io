@@ -22,6 +22,8 @@ jobs:
         with:
           hugo-version: 'latest'
           extended: true
+          # Current Hugo compiles theme SCSS with Dart Sass. The action skips Sass unless this is set.
+          dart-sass-version: '1.108.2'
       - name: Build
         run: hugo --minify
       - name: Upload artifact
